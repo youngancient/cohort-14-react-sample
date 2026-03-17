@@ -14,6 +14,7 @@ function App() {
   const [title, setTitle] = useState("");
   const [desc, setDesc] = useState("");
   const [isUpdating, setIsUpdating] = useState(false);
+  const [isCompleted, setIsCompleted] = useState(false);
   const [updateTodoId, setUpdateTodoId] = useState("");
 
   const createTodo = (e: React.FormEvent<HTMLFormElement>) => {
@@ -79,6 +80,18 @@ function App() {
     setIsUpdating(true);
     setUpdateTodoId(id);
   };
+  
+  const handleComplete = (id: string) => {
+  
+    if (!todos) return;
+          const updatedTodos = todos.map((todo) => {
+            if (todo.id === id) {
+              return { ...todo, isCompleted: !todo.isCompleted };
+            }
+          });
+          setTodos(updatedTodos as ITodo[]);
+
+  }
 
   return (
     <>
@@ -123,6 +136,7 @@ function App() {
               setTodos={setTodos}
               todos={todos}
               handleUpdateTodo={() => handleUpdateTodo(todo.id)}
+              handleComplete={() => handleComplete(todo.id)}
             />
           ))}
       </ul>
