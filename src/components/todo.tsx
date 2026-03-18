@@ -31,15 +31,46 @@ export const Todo: React.FC<ITodoComp> = ({
     });
     setTodos(filteredTodos);
   };
+
+  const handleToggleComplete = (id: string) => {
+    if (!todos) {
+      return;
+    }
+
+    const updatedTodos = todos.map((todo) => {
+      if (todo.id === id) {
+        return {
+          ...todo,
+          isCompleted: !todo.isCompleted,
+        };
+      }
+
+      return todo;
+    });
+
+    setTodos(updatedTodos);
+  };
+
   return (
     <li key={id}>
-      <h3>{title}</h3>
+      <h3>
+        {title} {isUpdated && <small>(updated)</small>}
+      </h3>
       <p>{desc}</p>
       <button type="button" onClick={() => handleDelete(id)}>
         delete
       </button>
-      <button type="button" onClick={handleUpdateTodo}>update</button>
-      <input type="checkbox" />
+      <button type="button" onClick={handleUpdateTodo} disabled={isCompleted}>
+        update
+      </button>
+      <label>
+        completed
+        <input
+          type="checkbox"
+          checked={isCompleted}
+          onChange={() => handleToggleComplete(id)}
+        />
+      </label>
     </li>
   );
 };
