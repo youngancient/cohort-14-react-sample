@@ -17,9 +17,7 @@ const useTodos = () => {
       if (!todos) return;
       const updatedTodos = todos.map((ele) => {
         if (ele.id === updateTodoId) {
-          ele.title = title;
-          ele.desc = desc;
-          ele.isUpdated = true;
+          return { ...ele, title, desc, isUpdated: true };
         }
         return ele;
       });
@@ -56,6 +54,19 @@ const useTodos = () => {
     setUpdateTodoId(id);
   };
 
+  const completeTodo = (e: React.ChangeEvent<HTMLInputElement>, id: string) => {
+    if (!todos) return;
+
+    const completedTodos = todos.map((todo) => {
+      if (todo.id === id) {
+        return { ...todo, isCompleted: e.target.checked };
+      }
+      return todo;
+    });
+
+    setTodos(completedTodos);
+  };
+
   const deleteTodo = (id: string) => {
     if (!todos) {
       return;
@@ -71,12 +82,13 @@ const useTodos = () => {
     setDesc("");
   };
 
-  //  createTodo, updateTodo, deleteTodo
+  //  createTodo, updateTodo, deleteTodo, completeTodo
   return {
     todos,
     setTodos,
     createTodo,
     updateTodo,
+    completeTodo,
     deleteTodo,
     title,
     desc,
