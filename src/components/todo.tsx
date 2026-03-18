@@ -10,6 +10,8 @@ interface ITodoComp extends ITodo {
   setTodos : React.Dispatch<React.SetStateAction<ITodo[] | null>>;
   todos : ITodo[] | null;
   handleUpdateTodo : () => void;
+  handleCompleteTodo : () => void;
+
 }
 
 export const Todo: React.FC<ITodoComp> = ({
@@ -20,7 +22,8 @@ export const Todo: React.FC<ITodoComp> = ({
   isUpdated,
   setTodos,
   todos,
-  handleUpdateTodo
+  handleUpdateTodo,
+  handleCompleteTodo
 }) => {
   const handleDelete = (id: string) => {
     if (!todos) {
@@ -31,15 +34,20 @@ export const Todo: React.FC<ITodoComp> = ({
     });
     setTodos(filteredTodos);
   };
+
   return (
     <li key={id}>
-      <h3>{title}</h3>
+      <h3
+      style={{
+        textDecoration: isCompleted ? "line-through":undefined,
+      }}
+      > {title}</h3>
       <p>{desc}</p>
       <button type="button" onClick={() => handleDelete(id)}>
         delete
       </button>
       <button type="button" onClick={handleUpdateTodo}>update</button>
-      <input type="checkbox" />
+      <input type="checkbox"  onClick={handleCompleteTodo} />
     </li>
   );
 };

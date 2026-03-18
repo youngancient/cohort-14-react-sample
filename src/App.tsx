@@ -14,7 +14,11 @@ function App() {
   const [title, setTitle] = useState("");
   const [desc, setDesc] = useState("");
   const [isUpdating, setIsUpdating] = useState(false);
+  const [isCompleting, setIsCompleting] = useState(false);
+
   const [updateTodoId, setUpdateTodoId] = useState("");
+  const [completedTodoId, setcompletedTodoId] = useState("");
+
 
   const createTodo = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -33,11 +37,34 @@ function App() {
         }
         return ele;
       });
+
+      
       setTodos(updatedTodos);
       setIsUpdating(false);
       setUpdateTodoId("");
       resetFormValues();
       return;
+    }
+
+    if (isCompleting) {
+      if (completedTodoId == "") return;
+      if (!todos) return;
+      // const todo = todos.find((ele) => ele.id == updateTodoId );
+      const completedTodos = todos.map((ele) => {
+        if (ele.id === completedTodoId) {
+          ele.title = title;
+          ele.desc = desc;
+          ele.isCompleted = true;
+        }
+        return ele;
+      });
+
+      setTodos(completedTodos);
+      setIsCompleting(false);
+      setUpdateTodoId("");
+      resetFormValues();
+      return;
+    
     }
 
     const formBody: ITodo = {
@@ -68,6 +95,19 @@ function App() {
   //   });
   //   setTodos(filteredTodos);
   // }
+
+  const handleCompleteTodo=(id:string)=>{
+    if (!todos) return;
+    const todo = todos.find((ele) => ele.id == id);
+    if (!todo) return;
+    if(todo.isCompleted){
+      return
+    }else{
+      todo.isCompleted=true;
+    }
+    setcompletedTodoId(id)
+    
+  }
 
   const handleUpdateTodo = (id: string) => {
     if (!todos) return;
@@ -117,12 +157,14 @@ function App() {
               // title={todo.title}
               // id={todo.id}
               // desc={todo.desc}
-              // isCompleted={todo.isCompleted}
+             
               // isUpdated={todo.isUpdated}
               {...todo}
               setTodos={setTodos}
               todos={todos}
               handleUpdateTodo={() => handleUpdateTodo(todo.id)}
+              handleCompleteTodo={()=>handleCompleteTodo(todo.id)}
+
             />
           ))}
       </ul>
